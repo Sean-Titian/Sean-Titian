@@ -41,12 +41,12 @@ or evidence of causal impact.
 
 A messaging case study separating limited retrospective evidence from an executable synthetic
 experiment rehearsal: fixed-window ITT, multiplicity-aware inference, customer-harm guardrails,
-and repeated-simulation checks. The synthetic decision remains `continue_testing`: primary
+and fixed-allocation sensitivity checks. The synthetic decision remains `continue_testing`: primary
 evidence and rare-event guardrails do not justify rollout. Retrospective campaign associations
 remain non-causal; simulation diagnostics are not real campaign effects.
 
-[Prospective study](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/main/docs/prospective-synthetic-study.md)
-· [Evidence and limitations](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/main/docs/evidence-card.md)
+[Power + guardrail precision](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/3beb6ce8c6790d633dba03c98cd1e5e8786934bf/docs/sample-size-sensitivity.md)
+· [Evidence and limitations](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/3beb6ce8c6790d633dba03c98cd1e5e8786934bf/docs/evidence-card.md)
 
 #### [Review Sentiment Reliability](https://github.com/Sean-Titian/review-sentiment-reliability)
 
@@ -77,7 +77,8 @@ and make code reproducible with tests, CI, and explicit limitations.
 ### Evidence shipped, learning next
 
 The linked projects contain the detailed benchmarks, uncertainty, rejected approaches, and
-reproduction instructions. I am prioritizing better evidence before more infrastructure:
+reproduction instructions. Recent experiment-design work separates calibration from small-effect
+power and guardrail precision. I am prioritizing better evidence before more infrastructure:
 matched user-level baselines and complete outcome windows for experiments; independently labelled,
 operationally useful review targets with clear reuse rights; and human-adjudicated duplicate
 evidence before scaling a detector. No real-world performance claim will replace these gaps.
