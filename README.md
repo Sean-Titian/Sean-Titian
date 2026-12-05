@@ -41,12 +41,12 @@ or evidence of causal impact.
 
 A messaging case study separating limited retrospective evidence from an executable synthetic
 experiment rehearsal: fixed-window ITT, multiplicity-aware inference, customer-harm guardrails,
-and fixed-allocation sensitivity checks. The synthetic decision remains `continue_testing`: primary
-evidence and rare-event guardrails do not justify rollout. Retrospective campaign associations
-remain non-causal; simulation diagnostics are not real campaign effects.
+and fixed-allocation power checks. A synthetic audit shows how missing assignments or events can
+leave internal checks passing. The synthetic decision remains `continue_testing`: the evidence does
+not justify rollout. Retrospective campaign associations remain non-causal.
 
 [Power + guardrail precision](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/3beb6ce8c6790d633dba03c98cd1e5e8786934bf/docs/sample-size-sensitivity.md)
-· [Evidence and limitations](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/3beb6ce8c6790d633dba03c98cd1e5e8786934bf/docs/evidence-card.md)
+· [Feed observability limits](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/78d0e8ff41f776143fa46f28137d6bff67576bfd/docs/feed-observability-audit.md)
 
 #### [Review Sentiment Reliability](https://github.com/Sean-Titian/review-sentiment-reliability)
 
@@ -79,9 +79,10 @@ and make code reproducible with tests, CI, and explicit limitations.
 The linked projects contain the detailed benchmarks, uncertainty, rejected approaches, and
 reproduction instructions. Recent experiment-design work separates calibration from small-effect
 power and guardrail precision. I am prioritizing better evidence before more infrastructure:
-matched user-level baselines and complete outcome windows for experiments; independently labelled,
-operationally useful review targets with clear reuse rights; and human-adjudicated duplicate
-evidence before scaling a detector. No real-world performance claim will replace these gaps.
+matched user-level baselines, complete outcome windows, and independent evidence of source
+completeness for experiments; independently labelled, operationally useful review targets with
+clear reuse rights; and human-adjudicated duplicate evidence before scaling a detector.
+No real-world performance claim will replace these gaps.
 
 <p align="center">
   <sub>Measure carefully · Build responsibly · Improve in public</sub>
