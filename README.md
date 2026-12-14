@@ -28,14 +28,15 @@ restricted raw data stay out of the repositories; synthetic evidence is labelled
 
 #### [Conversion Intelligence](https://github.com/Sean-Titian/conversion-intelligence)
 
-A decision-time audit of conversion scoring, with synthetic SQL/PySpark features, a separate
-batch-capacity rule, and an assignment-origin experiment handoff. The higher-scoring final-page
-model is retrospective, not a deployment result. Missing user IDs and timestamps limit source-data
-generalization; the planning calculator uses assumptions, not an observed seven-day user baseline
-or evidence of causal impact.
+A decision-time audit of conversion scoring, with synthetic SQL/PySpark features, a fixed-capacity
+review rule, and an experiment design that measures outcomes from assignment. The final-page model
+is retrospective, not a deployment result. Missing user IDs and timestamps limit generalization;
+the planner uses an assumed baseline. In the synthetic audit, focusing on high scores at the same
+label cost narrows their worst-case precision interval but widens the one for overall prevalence.
 
 [Results and limitations](https://github.com/Sean-Titian/conversion-intelligence#reality-audited-results)
 · [Experiment handoff](https://github.com/Sean-Titian/conversion-intelligence/blob/main/docs/experiment-design.md)
+· [Synthetic label audit](https://github.com/Sean-Titian/conversion-intelligence/blob/96acd2f2ab2fa1316dd5c77b89b6ec672a386bd9/docs/synthetic-label-audit.md)
 
 #### [Lifecycle Email Experimentation](https://github.com/Sean-Titian/lifecycle-email-experimentation)
 
@@ -76,13 +77,12 @@ and make code reproducible with tests, CI, and explicit limitations.
 
 ### Evidence shipped, learning next
 
-The linked projects contain the detailed benchmarks, uncertainty, rejected approaches, and
-reproduction instructions. Recent experiment-design work separates calibration from small-effect
-power and guardrail precision. I am prioritizing better evidence before more infrastructure:
-matched user-level baselines, complete outcome windows, and independent evidence of source
-completeness for experiments; independently labelled, operationally useful review targets with
-clear reuse rights; and human-adjudicated duplicate evidence before scaling a detector.
-No real-world performance claim will replace these gaps.
+The sampling case made a distinction concrete: deciding which requests to review is not the same
+as deciding which outcomes to measure. Next, I would verify how labels were sampled and whether
+their outcome windows were complete before interpreting changes in a score's performance.
+For experiments, I would also verify matched user-level baselines and independent source coverage.
+For review triage, the next evidence is an independently labelled, operationally useful target
+with clear reuse rights, plus human-adjudicated duplicate evidence.
 
 <p align="center">
   <sub>Measure carefully · Build responsibly · Improve in public</sub>
