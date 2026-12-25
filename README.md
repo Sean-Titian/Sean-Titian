@@ -37,6 +37,7 @@ label cost narrows their worst-case precision interval but widens the one for ov
 [Results and limitations](https://github.com/Sean-Titian/conversion-intelligence#reality-audited-results)
 · [Experiment handoff](https://github.com/Sean-Titian/conversion-intelligence/blob/main/docs/experiment-design.md)
 · [Synthetic label audit](https://github.com/Sean-Titian/conversion-intelligence/blob/96acd2f2ab2fa1316dd5c77b89b6ec672a386bd9/docs/synthetic-label-audit.md)
+· [Evaluation checks](https://github.com/Sean-Titian/conversion-intelligence/blob/13b405d5687297d20b41c1f7e2db50fc193b8801/docs/model-card.md#evaluation)
 
 #### [Lifecycle Email Experimentation](https://github.com/Sean-Titian/lifecycle-email-experimentation)
 
@@ -77,9 +78,13 @@ and make code reproducible with tests, CI, and explicit limitations.
 
 ### Evidence shipped, learning next
 
-The sampling case made a distinction concrete: deciding which requests to review is not the same
-as deciding which outcomes to measure. Next, I would verify how labels were sampled and whether
-their outcome windows were complete before interpreting changes in a score's performance.
+Conversion now rejects invalid inputs for bootstrap intervals and verifies that exported cost
+and validation ceiling settings match the recorded policy. The benchmarks are unchanged: these
+checks guard against reporting errors, but they cannot tell us whether the labels are complete.
+
+Choosing which requests to review is different from choosing which outcomes to measure. Next, I
+would verify the sampling design and whether the outcome windows had closed before drawing
+conclusions from a change in model performance.
 For experiments, I would also verify matched user-level baselines and independent source coverage.
 For review triage, the next evidence is an independently labelled, operationally useful target
 with clear reuse rights, plus human-adjudicated duplicate evidence.
