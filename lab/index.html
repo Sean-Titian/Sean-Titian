@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Decision lab · Sean Tian</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192235;--sub:#4b586b;--accent:#6242ba;--rule:#d7dce5;--soft:#f2effd;--sea:#007668;--slate:#617189}
+body{margin:0;color:var(--ink);background:#f6f7fa;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;padding:24px 36px 36px;margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cbd1dc;padding-bottom:18px;font-weight:650}
+header span:first-child:before{content:"";display:inline-block;width:12px;height:12px;background:var(--accent);transform:rotate(45deg);margin:0 12px 0 3px}
+.kicker,header span+span,footer{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--sub)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(36px,5vw,58px)/1.12 Georgia,serif;letter-spacing:-.04em;margin:23px 0 21px}
+h2{font-size:clamp(21px,3vw,26px);line-height:1.25;letter-spacing:-.025em;margin:10px 0 7px}
+button,select{color:var(--ink);font:inherit;font-weight:600;cursor:pointer;border:1px solid #bdc6d3;border-radius:7px;padding:11px 15px;background:white;min-height:44px;max-width:100%}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav,.choices{display:flex;flex-wrap:wrap;gap:8px}
+nav button{flex:1;text-align:left;font-size:15px}
+nav b{font:600 12px ui-monospace,monospace;padding-right:8px;color:var(--accent)}
+nav button[aria-pressed=true] b{color:#c6b6fd}
+article{background:white;border:1px solid var(--rule);border-radius:14px;margin-top:16px;overflow:hidden}
+section{padding:25px 30px}
+.kicker{color:var(--accent)}
+p{color:var(--sub);font-size:15px}
+.controls{margin:22px 0 16px;display:flex;gap:20px;align-items:end;flex-wrap:wrap}
+label,.legend{font-weight:650;display:block;font-size:14px}
+.choices,select{margin-top:6px}
+.choices button,select{font-size:14px}
+.choices button[aria-pressed=true]{color:#46318c;background:var(--soft);border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.board{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:30px;border-top:1px solid var(--rule);padding-top:23px}
+.chart{align-self:center}
+.series{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:7px}
+.track{height:14px;background:#edf0f5;margin-bottom:19px;position:relative;border-radius:3px}
+.bar{background:var(--slate);height:100%;border-radius:3px}
+.focus{color:var(--accent);font-weight:700}
+.focus+.track .bar{background:var(--accent)}
+.base+.track .bar{background:var(--sea)}
+.axis{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:var(--sub);margin:-8px 0 12px}
+.note{font-size:13px;line-height:1.55}
+.band,.marker,.ref{display:block;position:absolute;top:50%;transform:translateY(-50%)}
+.band{height:5px;background:var(--slate)}
+.marker{width:13px;height:13px;background:var(--ink);border-radius:50%;transform:translate(-50%,-50%)}
+.focus+.track .band,.focus+.track .marker{background:var(--accent)}
+.ref{height:24px;border-left:2px dashed var(--sea)}
+.series:nth-child(1):has(+ .track .ref)~.axis span:nth-child(2){position:absolute;left:40%;transform:translateX(-50%)}.axis{position:relative}
+aside{background:#f4f3fb;padding:23px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.value{font-size:36px;font-weight:650;letter-spacing:-.04em;line-height:1.1}
+aside p{font-size:14px}
+.bottom{border-top:1px solid var(--rule);padding:19px 30px 22px}
+.bottom p{max-width:720px;margin-top:4px}
+a{color:#5333ae;font-weight:600;text-underline-offset:3px}
+footer{padding-top:17px;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+ main{padding:16px}section,.bottom{padding:18px}
+ .board{grid-template-columns:1fr;gap:17px}
+ nav button{padding:9px 5px;text-align:center;font-size:14px}
+ nav b{display:none}.controls{gap:10px}.controls>div{max-width:100%}
+ .choices button,select{padding:8px 9px;font-size:13px}
+ .choices{gap:5px}
+ .series{font-size:13px}aside{padding:17px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>Sean Tian</span><span>Applied data science / 01–03</span></header>
+<h1>Decision lab</h1>
+<nav aria-label="Case study"></nav>
+<article>
+<section>
+<div class="kicker" id="source"></div>
+<h2 id="question"></h2>
+<p id="brief"></p>
+<div class="controls">
+  <div id="scenarios" hidden>
+    <label for="effect">True funding effect · percentage points</label>
+    <select id="effect">
+      <option>0 · global null</option>
+      <option selected>+0.20 · small effect</option>
+      <option>+2.78 · planning reference</option>
+      <option>+8 · safe guardrails</option>
+      <option>+8 · harms at limits</option>
+    </select>
+  </div>
+  <div>
+    <div class="legend" id="legend"></div>
+    <div role="group" class="choices" aria-labelledby="legend"></div>
+  </div>
+</div>
+<div class="board" aria-live="polite" aria-atomic="true">
+  <div class="chart"></div>
+  <aside>
+    <div id="metric" class="kicker"></div>
+    <div class="value"></div>
+    <strong id="detail"></strong>
+    <p id="limit"></p>
+  </aside>
+</div>
+</section>
+<div class="bottom">
+  <div class="row"><strong>What I would do</strong><a id="link">Source report ↗</a></div>
+  <p id="action"></p>
+</div>
+</article>
+<footer>Educational cases · offline snapshot <a href="https://github.com/Sean-Titian">GitHub ↗</a></footer>
+<noscript>Enable JavaScript to explore these offline reports.</noscript>
+</main>
+<script id="evidence" type="application/json">{"entry":[[0.1330198456,0.1269,0.1368],[0.8412863522,0.8324,0.8499]],"rate":0.0322519434,"shuffle":0.0317144396,"sizes":[[8400,[[0.0039,0.0029176152467672396,0.005211432813616552,0],[0.00825,0.006757783604748383,0.010068379232771735,0],[0.65255,0.6438279835021509,0.6611708347167332,0.00035],[1,0.9996683651880833,1,0.0014],[1,0.9996683651880833,1,0]]],[33600,[[0.00385,0.0028748248658558924,0.005154256358009092,0.0026],[0.0168,0.014614282814270105,0.01930620906796623,0.0101],[0.99975,0.9992520669184852,0.999916464087004,0.67735],[1,0.9996683651880833,1,0.6727],[1,0.9996683651880833,1,0]]],[134400,[[0.00455,0.0034777527684382477,0.0059508641666900525,0.0044],[0.051,0.04713979369629033,0.05515801436481091,0.04905],[1,0.9996683651880833,1,0.95995],[1,0.9996683651880833,1,0.95665],[1,0.9996683651880833,1,0]]]],"queue":[[0.05,21,1.1511789182,0.2291137354,2.3372238872,0.2857142857,0.0582524272],[0.1,42,1.4389736477,0.7450409142,2.3151320374,0.3571428571,0.145631068],[0.2,83,1.8446601942,1.2910294786,2.3712080925,0.4578313253,0.3689320388]]}</script>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const data = JSON.parse($('#evidence').textContent);
+const studies = [
+  ['Conversion','Published aggregates · historical data','What can we predict at session start?',
+   'Switch the scoring time to see how much the model relies on the final page count.',
+   'Information used',['At entry','After the session'],
+   'conversion-intelligence/blob/13b405d5687297d20b41c1f7e2db50fc193b8801/reports/source-benchmark.json'],
+  ['Email','Synthetic experiment · sample-size study','Would a larger experiment be enough?',
+   'Compare a funding win with the stricter decision that also checks unsubscribe and complaint risk.',
+   'Total enrollment',data.sizes.map(([n])=>n.toLocaleString('en-US')),
+   'lifecycle-email-experimentation/blob/bb2b0fec08de5ecf69f4ad84e271708e0ffed36a/reports/prospective-synthetic-sample-size-sensitivity.json'],
+  ['Reviews','Synthetic reviews · fixed scoring rule','Which reviews should a team read first?',
+   'The model ranks text. The label is a low star rating, not a verified request for support.',
+   'Share sent for review',['5%','10%','20%'],
+   'review-sentiment-reliability/blob/5ee05626391b47484fd5fb549c4075786448b4a5/reports/synthetic-benchmark.json']
+];
+let current = 0;
+const selected = [0,0,1];
+const pct = (x,d=1)=>(x*100).toFixed(d)+'%';
+const fmt = x=>x.toFixed(3);
+function buttons(parent,labels,active,choose,numbered=false){
+  parent.replaceChildren(...labels.map((label,i)=>{
+    const b=document.createElement('button');
+    if(numbered){
+      const prefix=document.createElement('b');
+      prefix.textContent='0'+(i+1);
+      b.append(prefix);
+    }
+    b.append(label);
+    b.setAttribute('aria-pressed',i===active);
+    b.onclick=()=>{
+      for(const item of parent.children) item.setAttribute('aria-pressed',item===b);
+      choose(i);
+    };
+    return b;
+  }));
+}
+function bar(label,value,display,kind=''){
+  return '<div class="series '+kind+'"><span>'+label+'</span><b>'+display+
+    '</b></div><div class="track"><div class="bar" style="width:'+pct(value,5)+'"></div></div>';
+}
+function axis(start,mid,end,note){
+  return '<div class="axis"><span>'+start+'</span><span>'+mid+'</span><span>'+end+
+    '</span></div><p class="note">'+note+'</p>';
+}
+function result(metric,value,detail,limit,action){
+  $('#metric').textContent=metric;
+  $('.value').textContent=value;
+  $('#detail').textContent=detail;
+  $('#limit').textContent=limit;
+  $('#action').textContent=action;
+}
+function entry(i){
+  const [mean,lo,hi]=data.entry[i];
+  const names=['At entry','After the session'];
+  $('.chart').innerHTML=data.entry.map(([ap],k)=>bar(names[k],ap,fmt(ap),k===i?'focus':'')).join('')+
+    bar('Shuffled labels',data.shuffle,data.shuffle.toFixed(4),'base')+
+    axis('0','0.5','1','Average precision (AP). Positive rate: '+pct(data.rate,2)+
+      '. The shuffled-label check is a separate negative control.');
+  result('Mean AP · five splits',fmt(mean),'Split range '+fmt(lo)+' – '+fmt(hi),
+    i?'The final number of page views is only known after the session. This is a retrospective comparison.':
+    'Only country, age, traffic source and user status enter the model. The range is not a confidence interval.',
+    i?'Exclude final page views from the entry model. Test early activity only with timestamps for both the event and its availability.':
+    'Check the ranking on future traffic with user-level separation. Randomize any intervention before attributing a change in conversions to it.');
+}
+function email(i){
+  const scenario=$('#effect').selectedIndex;
+  const [win,lo,hi,pass]=data.sizes[i][1][scenario];
+  $('.chart').innerHTML=bar('Funding superiority',win,pct(win,3),'focus')+
+    bar('Full decision rule',pass,pct(pass,3),'base')+
+    axis('0%','50%','100%','20,000 simulations per setting. The full rule adds two harm checks and a negative control to the Holm-adjusted test. Other data checks are assumed to pass.');
+  result('Funding win rate',pct(win,3),'Pointwise 99% MC interval: '+pct(lo,3)+' – '+pct(hi,3),
+    'The interval measures simulation error for the funding test only. A zero count in a simulation does not rule out a rare event.',
+    scenario===0?'Use the null case to study false positives for this candidate. Its rate is not the family-wide error rate.':
+    scenario===1?'Revisit the smallest worthwhile gain before recruiting. Even the largest tested design rarely detects this small effect.':
+    scenario===4?'Keep the harm limits fixed. A large funding gain cannot resolve uncertainty about customer risk at the margins.':
+    'Size the test for the whole decision, not just funding. These simulated assumptions cannot justify rolling out a real campaign.');
+}
+function queue(i){
+  const [,n,lift,lo,hi,precision,recall]=data.queue[i];
+  $('.chart').innerHTML=data.queue.map(([share,,point,left,right],k)=>
+    '<div class="series '+(k===i?'focus':'')+'"><span>'+pct(share,0)+' queue</span><b>'+
+    point.toFixed(2)+'×</b></div><div class="track"><span class="ref" style="left:40%"></span>'+
+    '<span class="band" style="left:'+pct(left/2.5,5)+';width:'+pct((right-left)/2.5,5)+'"></span>'+
+    '<span class="marker" style="left:'+pct(point/2.5,5)+'"></span></div>').join('')+
+    axis('0×','1× random','2.5×','Lift vs random. Bars show nominal 95% familywise bootstrap bands across three budgets, conditional on one fitted model and split.');
+  result(n+' reviews · lift',lift.toFixed(2)+'×','Adjusted band: '+lo.toFixed(2)+' – '+hi.toFixed(2)+'×',
+    'Precision '+pct(precision)+' · Recall '+pct(recall)+'. '+
+    (lo<=1?'The band includes random selection.':'The band excludes 1× on this fixture. That does not establish an optimal budget.'),
+    'If stars are visible, try a star filter first. Compare text ranking at the same capacity using independent labels for unresolved issues.');
+}
+function redraw(){[entry,email,queue][current](selected[current]);}
+function show(i){
+  current=i;
+  const [,source,question,brief,legend,options,report]=studies[i];
+  $('#source').textContent=source;
+  $('#question').textContent=question;
+  $('#brief').textContent=brief;
+  $('#legend').textContent=legend;
+  $('#link').href='https://github.com/Sean-Titian/'+report;
+  $('#scenarios').hidden=i!==1;
+  buttons($('.choices'),options,selected[i],j=>{selected[i]=j;redraw()});
+  redraw();
+}
+$('#effect').onchange=redraw;
+buttons($('nav'),studies.map(s=>s[0]),0,show,true);
+show(0);
+</script>
+</body>
+</html>
