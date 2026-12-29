@@ -49,6 +49,8 @@ not justify rollout. Retrospective campaign associations remain non-causal.
 
 [Power + guardrail precision](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/3beb6ce8c6790d633dba03c98cd1e5e8786934bf/docs/sample-size-sensitivity.md)
 · [Feed observability limits](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/78d0e8ff41f776143fa46f28137d6bff67576bfd/docs/feed-observability-audit.md)
+· [Risk-ratio checks](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/bb2b0fec08de5ecf69f4ad84e271708e0ffed36a/docs/analysis-contract.md#prospective-factorial-family)
+· [Funnel checks](https://github.com/Sean-Titian/lifecycle-email-experimentation/blob/bb2b0fec08de5ecf69f4ad84e271708e0ffed36a/docs/analysis-contract.md#7-funnel-contract)
 
 #### [Review Sentiment Reliability](https://github.com/Sean-Titian/review-sentiment-reliability)
 
@@ -85,7 +87,12 @@ checks guard against reporting errors, but they cannot tell us whether the label
 Choosing which requests to review is different from choosing which outcomes to measure. Next, I
 would verify the sampling design and whether the outcome windows had closed before drawing
 conclusions from a change in model performance.
-For experiments, I would also verify matched user-level baselines and independent source coverage.
+
+Lifecycle now includes zero failures in its supplementary risk-ratio correction and checks that each
+later funnel stage is reached on the same row as the previous stage. The public synthetic decision
+is unchanged. For a real experiment, I would still verify matched user-level baselines and independent
+source coverage before interpreting the result.
+
 For review triage, the next evidence is an independently labelled, operationally useful target
 with clear reuse rights, plus human-adjudicated duplicate evidence.
 
